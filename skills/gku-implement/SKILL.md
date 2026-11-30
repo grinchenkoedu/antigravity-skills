@@ -108,8 +108,9 @@ step 4 asks, and it is far cheaper to answer here than to move the work afterwar
 
 Write the plan into the task file so `--continue` has something to resume from.
 
-**Decide the test order now.** Tests come first — before the code they cover — when any of these
-holds:
+**Decide the test order now.** If the task file already carries a `Test order:` line from
+`/gku-plan`, follow it. Otherwise tests come first — before the code they cover — when any of
+these holds:
 
 - the developer asked for TDD, or for a failing test first;
 - the task file or the brief says so;
@@ -129,10 +130,10 @@ Test order: test-first — required by GEMINI.md
 ## Step 3 — Build, step by step
 
 **When the order is test-first**, each step starts with its test: write the test for what the
-step must do and run it — it has to fail, and fail for the right reason. A test that passes
-against code you have not written yet is testing nothing; find out why before continuing. Then
-make it pass with the smallest change that does. The step is not done until its test is green,
-and step 4 is left only filling the gaps the steps did not reach.
+step must do and run it — it has to fail, and fail for the right reason. Quote that failing
+line. A test that passes against code you have not written yet is testing nothing; find out
+why before continuing. Then make it pass with the smallest change that does. The step is not
+done until its test is green, and step 4 is left only filling the gaps the steps did not reach.
 
 **The step's own lines say where to start.** A plan written by `/gku-plan`, `/gku-research` or
 `/gku-audit` gives each step a `Create:`, a `Modify: path:lines` and a `Test:` — open exactly

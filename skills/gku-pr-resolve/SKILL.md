@@ -165,14 +165,19 @@ the profile you already had in context is the wrong one, and its test command wi
 For each **agree** verdict, in order:
 
 1. Read the cited file and its surroundings.
-2. Apply **the smallest change that resolves the finding.** Do not refactor nearby code. Do
+2. **Make it fail first, when a test can show it.** A finding about behaviour — a wrong result,
+   a missing check, an error path that crashes — gets its test before its fix when the target
+   repository's test framework can express it (on `exec.kind: host`, ask before running it):
+   write the test, run it scoped through `exec.prefix`, and watch it fail **for the reason the
+   finding describes**.
+3. Apply **the smallest change that resolves the finding.** Do not refactor nearby code. Do
    not bundle two findings into one commit even when they touch the same file — one commit
    per finding is what makes any of it revertible. A suggestion that is itself a block from
    a codebase under a different licence — a library's function, a snippet from elsewhere — is
    written fresh or added as a dependency, not pasted (`gku-reference/code-provenance.md`).
-3. Commit, referencing what it addresses:
+4. Commit, referencing what it addresses:
    `Fix: <one-line description of the finding>`
-4. If the repository has a lint or test command in the profile and the change is testable, run
+5. If the repository has a lint or test command in the profile and the change is testable, run
    the scoped version now, **through the profile's `exec.prefix`** — the project's container,
    not your machine, so the check uses the version the project targets. On `exec.kind: host` it
    would run a tree you did not write on the developer's machine — say so and ask first. A
