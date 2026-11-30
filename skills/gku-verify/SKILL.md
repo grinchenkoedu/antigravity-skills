@@ -101,8 +101,9 @@ gap, and the report must say so** — silence is not coverage.
 
 ## Step 4 — Run the tests
 
-Run the profile's test command, wrapped in its `timeoutTool`. Prefer the scoped form first
-(the tests covering what changed), then widen if it is quick.
+Run `profile.build` (when not `none`) and the profile's test command, wrapped in its
+`timeoutTool`. Prefer the scoped form first (the tests covering what changed), then widen if it
+is quick.
 
 - **Quote the runner's actual result line.** "Tests pass" is not evidence; `OK (43 tests, 118
   assertions)` is.
