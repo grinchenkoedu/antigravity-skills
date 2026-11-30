@@ -75,6 +75,13 @@ inauto 'warning the developer before it says it is finished' || note 'implement:
 inauto 'Depends on #' || note 'implement: chained pull requests are not linked to the one they sit on'
 inauto 'draft otherwise' || note 'implement: opens a pull request as ready whether or not the criteria are met'
 
+# Verification scaling with autonomy: build check, runtime+guard verification on drivable runtimes,
+# and draft-only when there are no tests and runtime could not be verified.
+inauto 'profile.build' || note 'implement: --auto does not run profile.build during Prove it'
+inauto 'gku-verify' || note 'implement: --auto skips runtime and guard verification on drivable runtimes'
+inauto 'cli`, `http`, or `library`' || note 'implement: --auto does not specify which runtimes require runtime verification'
+inauto 'profile.test' || note 'implement: --auto can open a ready PR even when the repo has no tests and no runtime check'
+
 if [ "$fails" -eq 0 ]; then
   printf 'auto: --auto runs the cycle, stops for a person, and never merges or deploys\n'
 else
