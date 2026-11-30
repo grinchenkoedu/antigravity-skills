@@ -65,7 +65,7 @@ has "$resf" 'for the reason the finding describes' \
   || note 'pr-resolve: any failure counts, so a typo in the test passes for proof'
 
 if [ "$fails" -eq 0 ]; then
-  printf 'red-first: fix and implement show a bug-fix test failing before it passes\n'
+  printf 'red-first: fix, implement, and pr-resolve show a bug-fix test failing before it passes\n'
 else
   printf 'red-first: %s problem(s)\n' "$fails" >&2
 fi
