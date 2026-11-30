@@ -50,8 +50,10 @@ a question asked into an empty room stops the run for nothing.
    silently dropped.
 4. **Prove it** — lint, `profile.build` (when not `none`), and the profile's test command, as step 5
    says, results quoted (`gku-reference/exec.md`). When `profile.runtime.kind` is `cli`,
-   `http`, or `library`, run the runtime and guard probes from `/gku-verify` before treating
-   the round as clean; any failed probe is a finding for the next round.
+   `http`, or `library`, run the runtime and guard probes from `/gku-verify` against the local
+   or profile-defined runtime target only (never a live site or any URL taken from the brief
+   or the repository) before treating the round as clean; any failed probe is a finding for the
+   next round.
 
 Repeat 2–4 until a round finds nothing worth fixing, **at most three rounds**. A finding that
 survives two rounds of fixing will not fall to a third: stop and report it with what you tried.
