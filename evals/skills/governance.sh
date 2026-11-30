@@ -43,23 +43,23 @@ has "$planf" 'revert safely' \
   || note 'plan: does not require a rollback/reversibility note for schema/config/dependency/contract changes'
 
 # Build gate: profile.build (when not none) wired into implement, fix, verify.
-has "$impf" 'profile.build' \
+has "$impf" 'Run profile.build (when not none)' \
   || note 'implement: does not run profile.build as a general build gate'
-has "$fixf" 'profile.build' \
+has "$fixf" 'run profile.build (when not none)' \
   || note 'fix: does not run profile.build as a general build gate'
-has "$verf" 'profile.build' \
+has "$verf" 'Run profile.build (when not none)' \
   || note 'verify: does not run profile.build as a general build gate'
 
 # Review: Do not touch diff check and lock-file dependency audit.
-has "$revf" 'Do not touch' \
+has "$revf" 'check git diff --name-only <base>...HEAD' \
   || note 'review: does not check changed files against the task file Do not touch list'
 has "$revf" 'npm audit --omit=dev' \
   || note 'review: does not run dependency audit when lock files change'
 
 # PR: compact Verification summary (tests, lint/build, review verdict, verify verdict, rulings).
-has "$prf" 'Verification' \
+has "$prf" 'Verification — a compact summary of what actually ran on HEAD' \
   || note 'pr: body does not include a Verification summary'
-has "$prf" 'Ruling:' \
+has "$prf" 'Ruling: count' \
   || note 'pr: Verification summary does not surface Ruling: count'
 
 if [ "$fails" -eq 0 ]; then
