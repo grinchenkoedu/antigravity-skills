@@ -175,17 +175,18 @@ For each **agree** verdict, in order:
    per finding is what makes any of it revertible. A suggestion that is itself a block from
    a codebase under a different licence — a library's function, a snippet from elsewhere — is
    written fresh or added as a dependency, not pasted (`gku-reference/code-provenance.md`).
-4. Commit, referencing what it addresses:
-   `Fix: <one-line description of the finding>`
-5. If the repository has a lint or test command in the profile and the change is testable, run
+4. If the repository has a lint or test command in the profile and the change is testable, run
    the scoped version now, **through the profile's `exec.prefix`** — the project's container,
-   not your machine, so the check uses the version the project targets. On `exec.kind: host` it
-   would run a tree you did not write on the developer's machine — say so and ask first. A
-   failure means the fix is wrong; fix the fix before continuing.
+   not your machine, so the check uses the version the project targets; the test from 2 now
+   passes. On `exec.kind: host` it would run a tree you did not write on the developer's
+   machine — say so and ask first. A failure means the fix is wrong; fix the fix before
+   continuing.
 
    A compose service mounts the *primary* checkout, not this worktree (`gku-reference/exec.md`,
    "Worktrees"): mount the worktree into an image, or record the fix as unverified. Never run
    the check against the wrong tree and call it passed.
+5. Commit, referencing what it addresses:
+   `Fix: <one-line description of the finding>`
 
 **If a commit hook fails, that finding is skipped and reported as skipped.** Never pass
 `--no-verify`. The hook is there for a reason and silencing it is not resolving anything.
