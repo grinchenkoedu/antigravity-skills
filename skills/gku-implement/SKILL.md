@@ -109,8 +109,9 @@ step 4 asks, and it is far cheaper to answer here than to move the work afterwar
 Write the plan into the task file so `--continue` has something to resume from.
 
 **Decide the test order now.** If the task file already carries a `Test order:` line from
-`/gku-plan`, follow it. Otherwise tests come first — before the code they cover — when any of
-these holds:
+`/gku-plan`, follow it — unless the developer explicitly asks for TDD or a failing test first
+in this conversation, which overrides the plan's line. Otherwise tests come first — before the
+code they cover — when any of these holds:
 
 - the developer asked for TDD, or for a failing test first;
 - the task file or the brief says so;
