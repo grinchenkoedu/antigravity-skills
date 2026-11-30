@@ -28,6 +28,7 @@ impf="$(flat "$skills/gku-implement/SKILL.md")"
 fixf="$(flat "$skills/gku-fix/SKILL.md")"
 verf="$(flat "$skills/gku-verify/SKILL.md")"
 revf="$(flat "$skills/gku-review/SKILL.md")"
+prf="$(flat "$skills/gku-pr/SKILL.md")"
 
 # Plan: outcome-based criteria (not implementation tasks), plan-time Test order, reversibility.
 has "$planf" 'observable outcome' \
@@ -54,6 +55,12 @@ has "$revf" 'Do not touch' \
   || note 'review: does not check changed files against the task file Do not touch list'
 has "$revf" 'npm audit --omit=dev' \
   || note 'review: does not run dependency audit when lock files change'
+
+# PR: compact Verification summary (tests, lint/build, review verdict, verify verdict, rulings).
+has "$prf" 'Verification' \
+  || note 'pr: body does not include a Verification summary'
+has "$prf" 'Ruling:' \
+  || note 'pr: Verification summary does not surface Ruling: count'
 
 if [ "$fails" -eq 0 ]; then
   printf 'governance: plan outcomes, TDD defaults, rollback, build, Do not touch, lock audit, and PR summary hold\n'
