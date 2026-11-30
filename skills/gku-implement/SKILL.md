@@ -273,7 +273,6 @@ Handle the things that break a change on the live site but not on your machine:
 - **Moodle plugins** — bump `$plugin->version` in `version.php` if you added or moved anything
   under `classes/`, or changed `db/` schema, caches or tasks. Without it the site will not see
   your code.
-- **Front-end sources** — run the profile's build command if you touched them.
 - **Dependencies** — commit the lock file alongside the manifest.
 
 **Then, at most one line for the next run.** If this run had to find out something that was not
