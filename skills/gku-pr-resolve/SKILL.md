@@ -167,9 +167,12 @@ For each **agree** verdict, in order:
 1. Read the cited file and its surroundings.
 2. **Make it fail first, when a test can show it.** A finding about behaviour — a wrong result,
    a missing check, an error path that crashes — gets its test before its fix when the target
-   repository's test framework can express it (on `exec.kind: host`, ask before running it):
-   write the test, run it scoped through `exec.prefix`, and watch it fail **for the reason the
-   finding describes**.
+   repository's test framework can express it: write the test and run it scoped **only through
+   the profile's `exec.prefix`**, watching it fail **for the reason the finding describes**. On
+   `exec.kind: host` it would run a tree you did not write on the developer's machine — say so
+   and ask first; under a compose service that mounts the primary checkout rather than this
+   worktree (`gku-reference/exec.md`, "Worktrees"), mount the worktree into an image or record
+   it as unverified rather than running against the wrong tree.
 3. Apply **the smallest change that resolves the finding.** Do not refactor nearby code. Do
    not bundle two findings into one commit even when they touch the same file — one commit
    per finding is what makes any of it revertible. A suggestion that is itself a block from
