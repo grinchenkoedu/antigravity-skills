@@ -80,7 +80,8 @@ inauto 'draft otherwise' || note 'implement: opens a pull request as ready wheth
 inauto 'profile.build' || note 'implement: --auto does not run profile.build during Prove it'
 inauto 'gku-verify' || note 'implement: --auto skips runtime and guard verification on drivable runtimes'
 inauto 'cli`, `http`, or `library`' || note 'implement: --auto does not specify which runtimes require runtime verification'
-inauto 'profile.test' || note 'implement: --auto can open a ready PR even when the repo has no tests and no runtime check'
+inauto 'local or profile-defined runtime target only' || note 'implement: --auto does not restrict runtime probes to local targets'
+inauto 'open the pull request as a **draft**' || note 'implement: --auto can open a ready PR even when the repo has no tests and no runtime check'
 
 if [ "$fails" -eq 0 ]; then
   printf 'auto: --auto runs the cycle, stops for a person, and never merges or deploys\n'
