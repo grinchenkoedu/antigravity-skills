@@ -247,9 +247,9 @@ exist; note it as something worth setting up.
 
 ## Step 5 — Prove it works
 
-Run the profile's test command. Wrap it with the profile's `timeoutTool` where there is one —
-**a hang is a failure**, not a reason to wait. When there is no timeout tool available, say so
-rather than dropping the timeout silently.
+Run `profile.build` (when not `none`) and the profile's test command. Wrap them with the
+profile's `timeoutTool` where there is one — **a hang is a failure**, not a reason to wait.
+When there is no timeout tool available, say so rather than dropping the timeout silently.
 
 Quote the actual result line as evidence. Not "tests pass" — the line the runner printed.
 That is `gku-reference/exec.md`'s rule on fresh evidence, and it covers every claim in step 6's

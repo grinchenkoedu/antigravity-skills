@@ -24,6 +24,10 @@ flat() { tr '\n' ' ' < "$1" | tr -d '`*' | tr -s ' '; }
 has() { printf '%s' "$1" | grep -qF -e "$2"; }
 
 planf="$(flat "$skills/gku-plan/SKILL.md")"
+impf="$(flat "$skills/gku-implement/SKILL.md")"
+fixf="$(flat "$skills/gku-fix/SKILL.md")"
+verf="$(flat "$skills/gku-verify/SKILL.md")"
+revf="$(flat "$skills/gku-review/SKILL.md")"
 
 # Plan: outcome-based criteria (not implementation tasks), plan-time Test order, reversibility.
 has "$planf" 'observable outcome' \
@@ -36,6 +40,20 @@ has "$planf" 'pure logic, parsers, calculations, permissions, or contracts' \
   || note 'plan: does not specify test-first default for high-risk logic steps'
 has "$planf" 'revert safely' \
   || note 'plan: does not require a rollback/reversibility note for schema/config/dependency/contract changes'
+
+# Build gate: profile.build (when not none) wired into implement, fix, verify.
+has "$impf" 'profile.build' \
+  || note 'implement: does not run profile.build as a general build gate'
+has "$fixf" 'profile.build' \
+  || note 'fix: does not run profile.build as a general build gate'
+has "$verf" 'profile.build' \
+  || note 'verify: does not run profile.build as a general build gate'
+
+# Review: Do not touch diff check and lock-file dependency audit.
+has "$revf" 'Do not touch' \
+  || note 'review: does not check changed files against the task file Do not touch list'
+has "$revf" 'npm audit --omit=dev' \
+  || note 'review: does not run dependency audit when lock files change'
 
 if [ "$fails" -eq 0 ]; then
   printf 'governance: plan outcomes, TDD defaults, rollback, build, Do not touch, lock audit, and PR summary hold\n'

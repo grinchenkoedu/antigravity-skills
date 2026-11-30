@@ -122,6 +122,10 @@ when the criterion guards data, a permission or the live site.
 
 No task file → say so in one line, and skip it. The commit messages are not criteria.
 
+When the task file has a `## Do not touch` list, check `git diff --name-only <base>...HEAD`
+(plus uncommitted edits) against it: an unexplained edit to a listed path is a WARNING, or a
+BLOCKER when it guards data, permissions, or the live site.
+
 ## Step 3 — Review against this repository
 
 Open the profile's `standardsDoc` and apply *its* rules. There is no built-in style guide
@@ -375,8 +379,10 @@ should they review this branch's diff too?
 
 ## Edge cases
 
-- **Only lock files changed** → review the dependency delta; a major version jump is a
-  WARNING, transitive-only changes are informational.
+- **Only lock files changed** (or lock files in the diff) → review the dependency delta; a
+  major version jump is a WARNING, transitive-only changes are informational. Run the
+  ecosystem's read-only audit (`composer audit`, `npm audit --omit=dev`, `pip-audit`) through
+  `exec.prefix` when available and quote its summary line.
 - **Schema changes** (`db/install.xml`, `db/upgrade.php`, migrations, `schema.sql`) → extra
   scrutiny: a dropped column or table, a new `NOT NULL` with no backfill, or a removed index
   with no replacement is a BLOCKER. For Moodle, the `version.php` bump is mandatory.
