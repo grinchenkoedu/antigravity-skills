@@ -69,7 +69,7 @@ has "$prf" 'stage and commit' \
   || note 'pr: does not stage and commit clean uncommitted branch changes'
 has "$prf" 'never git add -A or git add .' \
   || note 'pr: does not forbid blanket git add -A / git add . when committing'
-has "$prf" 'warn' \
+has "$prf" 'warn the developer and stop' \
   || note 'pr: does not warn and stop when uncommitted changes look off'
 
 if [ "$fails" -eq 0 ]; then
