@@ -156,7 +156,7 @@ Write a report file only when there is at least one blocker, or four or more fin
 Run the command below to list the agent CLIs installed here that gku can run read-only:
 
 ```bash
-(command -v gku-agents >/dev/null 2>&1 && gku-agents || "$HOME/.gemini/skills/bin/gku-agents" 2>/dev/null || ./bin/gku-agents 2>/dev/null) || true
+if command -v gku-agents >/dev/null 2>&1; then gku-agents; elif [ -x "$HOME/.gemini/skills/bin/gku-agents" ]; then "$HOME/.gemini/skills/bin/gku-agents"; fi
 ```
 
 If the list is empty, or the findings include a committed secret, go to step 7. Otherwise,

@@ -68,6 +68,7 @@ for s in review pr-review; do
   sf="$(flat "$root/skills/gku-$s/SKILL.md")"
   has "$sf" 'gku-agents' || note "$s: does not invoke gku-agents, so it cannot know what to offer"
   has "$sf" '$HOME/.gemini/skills/bin/gku-agents' || note "$s: does not fall back to \$HOME/.gemini/skills/bin/gku-agents when bin/ is not on PATH"
+  has "$sf" './bin/gku-agents' && note "$s: executes ./bin/gku-agents from the reviewed repository worktree"
   has "$sf" 'Run' || note "$s: step 6b does not instruct running gku-agents"
   has "$sf" 'gku-reference/second-opinion.md' || note "$s: does not point at gku-reference/second-opinion.md"
   has "$sf" 'committed secret' || note "$s: does not withhold the offer when the findings hold a committed secret"
@@ -105,6 +106,7 @@ done
 
 has "$ref" 'multi-select' || note 'reference: does not ask which agents'
 has "$ref" '$HOME/.gemini/skills/bin/gku-agents' || note 'reference: does not include installed bin/ fallback for gku-agents'
+has "$ref" './bin/gku-agents' && note 'reference: executes ./bin/gku-agents from the reviewed repository worktree'
 has "$ref" 'ask_question' || note 'reference: the one question is not a dialog, so it can be asked in prose and missed'
 has "$ref" '`None`' || note 'reference: the dialog has no None, so declining is not a choice on it'
 has "$ref" "Never paste the diff's text into a command" || note 'reference: may let the diff be pasted into a command, where its $( would run'
