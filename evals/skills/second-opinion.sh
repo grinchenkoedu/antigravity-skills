@@ -69,7 +69,7 @@ for s in review pr-review; do
   has "$sf" 'gku-agents' || note "$s: does not invoke gku-agents, so it cannot know what to offer"
   has "$sf" '$HOME/.gemini/skills/bin/gku-agents' || note "$s: does not fall back to \$HOME/.gemini/skills/bin/gku-agents when bin/ is not on PATH"
   has "$sf" './bin/gku-agents' && note "$s: executes ./bin/gku-agents from the reviewed repository worktree"
-  has "$sf" 'Run' || note "$s: step 6b does not instruct running gku-agents"
+  has "$sf" 'Run the command below to list the agent CLIs' || note "$s: step 6b does not instruct running gku-agents"
   has "$sf" 'gku-reference/second-opinion.md' || note "$s: does not point at gku-reference/second-opinion.md"
   has "$sf" 'committed secret' || note "$s: does not withhold the offer when the findings hold a committed secret"
   has "$sf" 'If the list is empty' || note "$s: offers with nothing installed"
