@@ -60,8 +60,9 @@ which is exactly where mistakes come from.
 Six of them (`/gku-research`, `/gku-plan`, `/gku-audit`, `/gku-review`, `/gku-pr-review`,
 `/gku-verify`) never change your code at all.
 Three do (`/gku-implement`, `/gku-fix`, `/gku-pr-resolve`), and each tells you what it is about to
-do. `/gku-pr` changes nothing locally; it pushes commits you already made and opens the pull
-request.
+do. `/gku-pr` checks that branch changes are properly made and committed (committing clean
+uncommitted work that belongs to the branch, or warning and stopping if anything looks off), pushes,
+and opens the pull request.
 
 They do not read the internet either, except `/gku-research`, whose job it is, and
 `/gku-audit --provenance` when you ask for it. Both send only public names and stripped error
@@ -176,7 +177,7 @@ They follow the order of the work:
 | `/gku-implement` | Builds the plan, step by step, ticking off progress as it goes | **Yes** |
 | `/gku-review` | Checks your own changes before you push them | No |
 | `/gku-fix` | Investigates a symptom, or applies review findings — one commit each | **Yes** |
-| `/gku-pr` | Opens the pull request for this branch, or updates the existing one | No (pushes commits you made) |
+| `/gku-pr` | Opens the pull request for this branch, or updates the existing one | Commits clean branch changes & pushes |
 | `/gku-pr-review` | Reviews someone else's pull request properly | No |
 | `/gku-pr-resolve` | Works through the review comments on *your* pull request | **Yes** |
 | `/gku-verify` | Runs the tests and drives the real thing to prove it works | No |
@@ -615,9 +616,10 @@ rather than quietly building something larger.
 /gku-pr --dry-run
 ```
 
-Opens the pull request for the current branch, or updates the one already linked to it. It
-pushes commits you have already made; it never commits for you, never merges, and never
-force-pushes.
+Opens the pull request for the current branch, or updates the one already linked to it. It checks
+that all changes are properly made and committed — staging and committing clean uncommitted work
+that belongs to the branch, warning and stopping if anything looks off — then pushes. It never
+merges on its own and never force-pushes.
 
 **The part worth having: it checks the branch reads as one pull request.** A branch carrying a
 feature *and* an unrelated bug fix *and* a formatting sweep is three reviews pretending to be

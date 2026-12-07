@@ -62,6 +62,14 @@ has "$prf" 'Verification — a compact summary of what actually ran on HEAD' \
 has "$prf" 'Ruling: count' \
   || note 'pr: Verification summary does not surface Ruling: count'
 
+# PR: commits clean uncommitted branch changes and warns only when something is off.
+has "$prf" 'Never commit on the developer'\''s behalf' \
+  && note 'pr: still forbids committing clean uncommitted changes on the branch'
+has "$prf" 'stage and commit' \
+  || note 'pr: does not stage and commit clean uncommitted branch changes'
+has "$prf" 'warn' \
+  || note 'pr: does not warn and stop when uncommitted changes look off'
+
 if [ "$fails" -eq 0 ]; then
   printf 'governance: plan outcomes, TDD defaults, rollback, build, Do not touch, lock audit, and PR summary hold\n'
 else
