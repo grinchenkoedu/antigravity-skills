@@ -64,10 +64,11 @@ case_ all         'claude: @claude\ncopilot: @copilot\nopencode: @opencode' clau
 
 # --- /gku-review and /gku-pr-review step 6b ----------------------------------
 
-inject='`gku-agents 2>/dev/null || true`'
 for s in review pr-review; do
   sf="$(flat "$root/skills/gku-$s/SKILL.md")"
-  has "$sf" "$inject" || note "$s: does not invoke gku-agents, so it cannot know what to offer"
+  has "$sf" 'gku-agents' || note "$s: does not invoke gku-agents, so it cannot know what to offer"
+  has "$sf" '$HOME/.gemini/skills/bin/gku-agents' || note "$s: does not fall back to \$HOME/.gemini/skills/bin/gku-agents when bin/ is not on PATH"
+  has "$sf" 'Run' || note "$s: step 6b does not instruct running gku-agents"
   has "$sf" 'gku-reference/second-opinion.md' || note "$s: does not point at gku-reference/second-opinion.md"
   has "$sf" 'committed secret' || note "$s: does not withhold the offer when the findings hold a committed secret"
   has "$sf" 'If the list is empty' || note "$s: offers with nothing installed"
@@ -75,6 +76,7 @@ for s in review pr-review; do
   has "$sf" '`None`' || note "$s: step 6b does not put None among the choices"
 done
 has "$rev" 'unattended `--auto` run' || note 'review: does not withhold the offer during an unattended --auto run'
+has "$rev" 'Do not end your turn after step 6' || note 'review: does not prevent ending the turn at step 6 before step 6b runs'
 
 # pr-review: the offer is step 6b, before step 7 removes the worktree the agents read.
 six_b="$(grep -n '^## Step 6b — Offer a second opinion' "$root/skills/gku-pr-review/SKILL.md" | cut -d: -f1)"
@@ -102,6 +104,7 @@ for grant in '--dangerously-skip-permissions' '--yolo' '--allow-all ' '--allow-a
 done
 
 has "$ref" 'multi-select' || note 'reference: does not ask which agents'
+has "$ref" '$HOME/.gemini/skills/bin/gku-agents' || note 'reference: does not include installed bin/ fallback for gku-agents'
 has "$ref" 'ask_question' || note 'reference: the one question is not a dialog, so it can be asked in prose and missed'
 has "$ref" '`None`' || note 'reference: the dialog has no None, so declining is not a choice on it'
 has "$ref" "Never paste the diff's text into a command" || note 'reference: may let the diff be pasted into a command, where its $( would run'
