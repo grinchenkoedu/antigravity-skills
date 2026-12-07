@@ -67,6 +67,8 @@ has "$prf" 'Never commit on the developer'\''s behalf' \
   && note 'pr: still forbids committing clean uncommitted changes on the branch'
 has "$prf" 'stage and commit' \
   || note 'pr: does not stage and commit clean uncommitted branch changes'
+has "$prf" 'never git add -A or git add .' \
+  || note 'pr: does not forbid blanket git add -A / git add . when committing'
 has "$prf" 'warn' \
   || note 'pr: does not warn and stop when uncommitted changes look off'
 

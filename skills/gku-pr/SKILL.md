@@ -127,11 +127,11 @@ Never proceed past this point without an explicit answer.
     unintended build artifacts, conflict markers, visibly broken or half-finished edits, or
     files unrelated to this branch's goal → **warn the developer and stop**. List the specific
     files and what looks off, and wait for their answer; never commit questionable work blindly.
-  - **Everything is in order and belongs to this branch** → **stage and commit** the changes
-    with a clear commit message in the developer's language (`gku-reference/language.md`), then
-    verify `git status --porcelain` is clean. If a commit hook fails, stop and report the
-    failure; never pass `--no-verify`. With `--dry-run`, report what would be committed instead
-    of committing.
+  - **Everything is in order and belongs to this branch** → **stage and commit** only the
+    explicit, reviewed paths (`git add <paths>` — never `git add -A` or `git add .`) with a clear
+    commit message in the developer's language (`gku-reference/language.md`), then verify
+    `git status --porcelain` is clean. If a commit hook fails, stop and report the failure; never
+    pass `--no-verify`. With `--dry-run`, report what would be committed instead of committing.
 - **Branch ahead of its remote** → push it. First push needs the upstream:
 
   ```bash
