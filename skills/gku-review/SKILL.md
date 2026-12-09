@@ -122,6 +122,10 @@ when the criterion guards data, a permission or the live site.
 
 No task file → say so in one line, and skip it. The commit messages are not criteria.
 
+When the task file has a `## Do not touch` list, check `git diff --name-only <base>...HEAD`
+(plus uncommitted edits) against it: an unexplained edit to a listed path is a WARNING, or a
+BLOCKER when it guards data, permissions, or the live site.
+
 ## Step 3 — Review against this repository
 
 Open the profile's `standardsDoc` and apply *its* rules. There is no built-in style guide
@@ -268,8 +272,8 @@ class or receiver.
 ## Step 5b — Write the report, when the review needs one
 
 Write a report file **only** with `--report`, or when there is at least one blocker. Decide that
-now, from the findings above — not after step 6, because step 6's answer is the last thing you
-send, and a report left for after it is never written.
+now, from the findings above — not after step 6, so the report path is ready when step 6 prints
+the review.
 
 Neither applies, or the brief of an unattended `--auto` run says to write no report → skip to
 step 6. Otherwise:
@@ -343,17 +347,25 @@ is worth acting on.
 Keep it short. It is a message to a colleague: a clean review is a few lines, and one with
 findings is as long as its findings and no longer.
 
+Do not end your turn after step 6 on a direct interactive review — proceed straight to step 6b
+before finishing, so the developer gets the second-opinion dialog.
+
 ## Step 6b — Offer a second opinion
 
-These are the agent CLIs installed here that gku can run read-only:
+**Required on every direct interactive review** — do not skip this step, and do not end your turn
+before running it. Run the command below to list the agent CLIs installed here that gku can run
+read-only:
 
-`gku-agents 2>/dev/null || true`
+```bash
+if command -v gku-agents >/dev/null 2>&1; then gku-agents; elif [ -x "$HOME/.gemini/skills/bin/gku-agents" ]; then "$HOME/.gemini/skills/bin/gku-agents"; fi
+```
 
 If the list is empty, or the findings include a committed secret, or this review was dispatched
 for an unattended `--auto` run or a cold `/gku-fix` run rather than invoked directly by the
-developer, stop here. Otherwise ask one `ask_question` dialog, as section 1 of
-`gku-reference/second-opinion.md` in this plugin says — an option per agent found, and `None` —
-should they review this branch's diff too?
+developer, stop here. Otherwise, **immediately call `ask_question`** as section 1 of
+`gku-reference/second-opinion.md` in this plugin says — one multi-select dialog with an option
+per agent found, and `None` — should they review this branch's diff too? Never ask this in plain
+prose.
 - **An agent chosen** → follow the rest of `gku-reference/second-opinion.md` at the repository
   root.
 - **`None`** → done.
@@ -375,8 +387,11 @@ should they review this branch's diff too?
 
 ## Edge cases
 
-- **Only lock files changed** → review the dependency delta; a major version jump is a
-  WARNING, transitive-only changes are informational.
+- **Only lock files changed** (or lock files in the diff) → review the dependency delta; a
+  major version jump is a WARNING, transitive-only changes are informational. Run the
+  ecosystem's read-only audit (`composer audit`, `npm audit --omit=dev`, `pip-audit`) through
+  `exec.prefix` when available and online, quoting its summary line (note that it contacts the
+  network; if offline, report it as skipped).
 - **Schema changes** (`db/install.xml`, `db/upgrade.php`, migrations, `schema.sql`) → extra
   scrutiny: a dropped column or table, a new `NOT NULL` with no backfill, or a removed index
   with no replacement is a BLOCKER. For Moodle, the `version.php` bump is mandatory.

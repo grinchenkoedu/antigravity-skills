@@ -22,8 +22,9 @@ developer to remove the secret first.
 
 Ask with the `ask_question` tool, once: one multi-select question, an option per agent
 `gku-agents` lists with the service its code goes to, and a `None` option that ends this. Run
-`gku-agents` first when the list you hold is older than this turn. A question asked in prose
-after a review goes unread; the dialog is the offer. Its text says:
+`if command -v gku-agents >/dev/null 2>&1; then gku-agents; elif [ -x "$HOME/.gemini/skills/bin/gku-agents" ]; then "$HOME/.gemini/skills/bin/gku-agents"; fi`
+first when the list you hold is older than this turn (or when `gku-agents` is not on `PATH`). A
+question asked in prose after a review goes unread; the dialog is the offer. Its text says:
 - the agent runs in this directory and can read any file in it, the ignored ones included,
   such as `.env` — the brief asks it to keep to the files git tracks, but that is a request,
   not a lock;

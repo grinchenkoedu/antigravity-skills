@@ -1,7 +1,7 @@
 ---
 name: gku-pr
 model: flash
-description: Open a pull request for the current branch, or update the one already linked to it — with a title and description written from the actual diff and the repository's own template. Checks first that the branch reads as one coherent change, and asks before opening a pull request that is really two. Never merges on its own, never commits on your behalf.
+description: Open a pull request for the current branch, or update the one already linked to it — with a title and description written from the actual diff and the repository's own template. Checks first that the branch reads as one coherent change, commits clean uncommitted work belonging to the branch (warning and stopping if anything looks off), pushes, and never merges on its own.
 ---
 
 # /gku-pr — open or update the pull request for this branch
@@ -15,8 +15,9 @@ carrying a feature and an unrelated fix is two reviews pretending to be one, and
 review quality goes to die. When that is what it finds, it says so and asks — it never decides
 for you, and it never rewrites your branch.
 
-It pushes commits you already made. It never commits for you, never merges unless you ask it
-to, never force-pushes.
+It checks that all changes on the branch are properly made and committed — staging and committing
+clean uncommitted work that belongs to this branch, and warning you before stopping if anything
+looks off. It never merges unless you ask it to, never force-pushes, and never bypasses hooks.
 
 ## Arguments
 
@@ -53,7 +54,7 @@ Stop early, with one line, on any of these:
 - **On the base branch** — "You are on `<base>` — a pull request needs a branch."
 - **Detached HEAD** — there is no branch to open a pull request for.
 - **No `origin` remote**, or no push access to it.
-- **Empty diff against the base** — nothing to propose.
+- **Empty diff against the base and clean working tree** — nothing to propose.
 
 ## Step 2 — Is there already a pull request for this branch?
 
@@ -73,6 +74,10 @@ git log --oneline <base>..HEAD
 git diff --stat <base>...HEAD
 git diff --name-status <base>...HEAD
 ```
+
+Include any uncommitted changes from Step 1's status (`git diff` and untracked files) so Step 4's
+coherence check and Step 6's description cover the whole branch, not only what was already
+committed.
 
 Read enough to describe the change honestly, ranked the way `/gku-review` step 2 ranks it, with
 the same **cap of five files read in full**. Everything else is judged from the diff.
@@ -114,12 +119,19 @@ commits and its files. Then ask, and wait:
 
 Never proceed past this point without an explicit answer.
 
-## Step 5 — Uncommitted work, and pushing
+## Step 5 — Check, commit, and push
 
-- **Uncommitted changes** → list them and stop. Ask whether they belong in this pull request.
-  **Never commit on the developer's behalf**: committing code nobody has looked at is how an
-  unrelated half-finished experiment ends up in a review. When they belong, the developer
-  commits them (or `/gku-fix` already did) and the run continues.
+- **Uncommitted changes** — inspect staged, unstaged, and untracked files to confirm they are
+  properly made and belong to this branch:
+  - **Something looks off** — potential secrets, `.env` or credential files, scratch or
+    unintended build artifacts, conflict markers, visibly broken or half-finished edits, or
+    files unrelated to this branch's goal → **warn the developer and stop**. List the specific
+    files and what looks off, and wait for their answer; never commit questionable work blindly.
+  - **Everything is in order and belongs to this branch** → **stage and commit** only the
+    explicit, reviewed paths (`git add <paths>` — never `git add -A` or `git add .`) with a clear
+    commit message in the developer's language (`gku-reference/language.md`), then verify
+    `git status --porcelain` is clean. If a commit hook fails, stop and report the failure; never
+    pass `--no-verify`. With `--dry-run`, report what would be committed instead of committing.
 - **Branch ahead of its remote** → push it. First push needs the upstream:
 
   ```bash
@@ -155,10 +167,12 @@ an argument always wins.
   language of the title and the body when you have no prose of the developer's to go on.
 - **How** — two or three bullets, only where a reviewer would otherwise have to reverse-engineer
   the approach. Skip it for an obvious change.
-- **Testing** — what was actually run, quoted, under `gku-reference/exec.md`'s rule on fresh
-  evidence. **If nothing was run, say that.** Never write "tests pass" as a formality; a
-  description that claims verification which did not happen is worse than one that admits the
-  gap. Point at `/gku-verify`.
+- **Verification** — a compact summary of what actually ran on `HEAD`, under
+  `gku-reference/exec.md`'s rule on fresh evidence: tests (quoted result or `not run`),
+  lint/build, `/gku-review` verdict (or `not run`), `/gku-verify` verdict (or `not run`), and
+  the `Ruling:` count if any commits carry one. **If nothing was run, say that.** Never
+  write "tests pass" as a formality; a description that claims verification which did not
+  happen is worse than one that admits the gap. Point at `/gku-verify`.
 - **Notes** — schema change, version bump, migration, config or secret needed, and anything
   deliberately left out of scope.
 
@@ -208,7 +222,7 @@ in a browser. Say clearly that nothing was created.
 In chat, short:
 
 - the pull request URL, and whether it was **created** or **updated**;
-- `<base>` ← `<branch>`, the commit count, the files changed, draft or not;
+- `<base>` ← `<branch>`, the commit count (noting any commit created in step 5), the files changed, draft or not;
 - the coherence verdict from step 4, including anything you were told to carry along anyway;
 - what the description claims about testing, so an unverified claim is visible here too;
 - **the next step**: `/gku-verify` if it has not been proven, `/gku-pr-resolve <n>` once the
@@ -218,7 +232,9 @@ In chat, short:
 
 - **One coherent change per pull request — and when it is not, ask.** Never decide that for the
   developer, and never split or rewrite a branch to make it true.
-- **Never commit on the developer's behalf.**
+- **Commit clean branch work; warn and stop when anything is off.** Inspect uncommitted changes
+  before staging and committing — stop and warn on secrets, scratch or unrelated files, conflict
+  markers, half-finished edits, or hook failures.
 - **Never enable auto-merge, and never merge unless asked.** Opening the pull request is where
   this stops: merging happens only if the developer asks for it in the conversation, never
   because the checks came back green.
