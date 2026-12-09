@@ -77,9 +77,8 @@ inauto 'draft otherwise' || note 'implement: opens a pull request as ready wheth
 
 # Verification scaling with autonomy: build check, runtime+guard verification on drivable runtimes,
 # and draft-only when there are no tests and runtime could not be verified.
-inauto 'profile.build' || note 'implement: --auto does not run profile.build during Prove it'
-inauto 'gku-verify' || note 'implement: --auto skips runtime and guard verification on drivable runtimes'
-inauto 'cli`, `http`, or `library`' || note 'implement: --auto does not specify which runtimes require runtime verification'
+inauto '**Prove it** — lint, `profile.build`' || note 'implement: --auto Prove it does not run lint and profile.build'
+inauto '`cli`, `http`, or `library`, run the runtime and guard probes from `/gku-verify`' || note 'implement: --auto skips runtime and guard verification on drivable runtimes'
 inauto 'local or profile-defined runtime target only' || note 'implement: --auto does not restrict runtime probes to local targets'
 inauto 'open the pull request as a **draft**' || note 'implement: --auto can open a ready PR even when the repo has no tests and no runtime check'
 
