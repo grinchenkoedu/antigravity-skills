@@ -1,5 +1,17 @@
 # antigravity-skills
 
+> **Moved to [`grinchenkoedu/gku-skills`](https://github.com/grinchenkoedu/gku-skills).**  
+> This repository has been merged with `claude-skills` into a unified `gku-skills` repository shipping a native Google Antigravity plugin (`/gku:init`, `/gku:plan`, `/gku:implement`, `/gku:review`, etc.).
+>
+> **Install the native plugin:**
+> ```bash
+> agy plugin install https://github.com/grinchenkoedu/gku-skills/tree/main/agy-plugins/gku
+> ```
+> **Remove legacy flat `gku-*` installs so they do not duplicate plugin skills:**
+> ```bash
+> rm -rf ~/.gemini/skills/gku-* ~/.gemini/skills/gku-reference
+> ```
+
 **🇬🇧 English** · [🇺🇦 Українська](README.uk.md)
 
 <p>
