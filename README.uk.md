@@ -1,5 +1,17 @@
 # antigravity-skills
 
+> **Перенесено до [`grinchenkoedu/gku-skills`](https://github.com/grinchenkoedu/gku-skills).**  
+> Цей репозиторій об'єднано з `claude-skills` у єдиний репозиторій `gku-skills`, який постачає нативний плагін для Google Antigravity (`/gku:init`, `/gku:plan`, `/gku:implement`, `/gku:review` тощо).
+>
+> **Встановіть нативний плагін:**
+> ```bash
+> agy plugin install https://github.com/grinchenkoedu/gku-skills/tree/main/agy-plugins/gku
+> ```
+> **Приберіть старі плоскі каталоги `gku-*`, щоб вони не дублювали навички плагіна:**
+> ```bash
+> rm -rf ~/.gemini/skills/gku-* ~/.gemini/skills/gku-reference
+> ```
+
 [🇬🇧 English](README.md) · **🇺🇦 Українська**
 
 <p>
